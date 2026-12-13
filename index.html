@@ -60,7 +60,7 @@ h1{font-size:30px;letter-spacing:.04em}
 .fd:first-of-type{border-top:0}
 .fd b{display:block;font-size:18px}
 .todo{display:grid;gap:8px}
-.todo label{display:flex;gap:10px;align-items:center;border:3px solid var(--ink);border-radius:18px;padding:8px 12px;cursor:pointer}
+.todo label{position:relative;display:flex;gap:10px;align-items:center;border:3px solid var(--ink);border-radius:18px;padding:8px 12px;cursor:pointer}
 .todo input{position:absolute;opacity:0}
 .bx{flex:none;width:24px;height:24px;border:3px solid var(--ink);border-radius:8px;display:grid;place-items:center}
 .todo input:checked+.bx{background:var(--sky)}
@@ -69,6 +69,53 @@ h1{font-size:30px;letter-spacing:.04em}
 ol.st,ul.st{margin:6px 0 0;padding-left:22px}
 .no{background:#FDE0DC;color:var(--on)}.ok{background:#E4F1F9;color:var(--on)}
 .note{font-size:13px;margin-top:20px;text-align:center;opacity:.8}
+.card{position:relative}
+nav{align-items:center}nav a small{display:block;font-size:11px;line-height:1.2;margin-top:2px}
+a.card{display:block;color:var(--ink);text-decoration:none}a.card b{display:block;font-size:18px;margin-top:4px}
+.dh small{font-size:14px;margin-left:6px}
+.pn{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+/* 小動物搗蛋 */
+.pet{position:absolute;z-index:6;cursor:pointer;line-height:0;-webkit-tap-highlight-color:transparent}
+.pet svg{display:block;width:100%;height:auto;overflow:visible}
+.pet.lie{top:-37px;width:72px}
+.pet.pup{top:-35px;width:64px}
+.pet.hang{top:calc(100% - 8px);width:46px;transform-origin:50% 6px;animation:swing 2.6s ease-in-out infinite}
+.pet.peek{bottom:calc(100% - 4px);width:46px;height:34px;overflow:hidden}
+.pet.peek svg{animation:rise 8s ease-in-out infinite}
+.pet.bat{position:relative;display:inline-block;width:44px;vertical-align:bottom;margin:0 4px -6px -2px}
+.has-lie{margin-top:30px!important;transform:rotate(var(--tilt))}
+.has-pup{margin-top:28px!important;transform:rotate(var(--tilt))}
+.has-peek{margin-top:28px!important}
+.has-hang{margin-bottom:86px!important;transform:rotate(var(--tilt))}
+.pet .tw{transform-origin:72px 40px;animation:swish 3s ease-in-out infinite}
+.pet .eo{opacity:0;animation:wake 9s steps(1) infinite}.pet .ec{animation:doze 9s steps(1) infinite}
+.pet .k1{animation:kick .6s ease-in-out infinite alternate}.pet .k2{animation:kick .6s ease-in-out -.3s infinite alternate}
+.pet .ey{animation:look 4s ease-in-out infinite}
+.pet .pw{transform-origin:26px 33px;animation:whack 3.2s ease-in-out infinite}
+.btn.hit{animation:hit 3.2s ease-in-out infinite}
+.pet .zz{animation:zz 3s linear infinite}.pet .zz2{animation:zz 3s linear -1.5s infinite}
+.pet .br{transform-origin:40px 40px;animation:breathe 2.8s ease-in-out infinite}
+.pet .bub{position:absolute;left:-20px;right:-20px;bottom:100%;margin:0 auto 4px;width:max-content;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:0 10px;font-size:15px;line-height:1.6;font-weight:400;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.pet.flee{animation:flee .9s ease-in forwards}
+.bump{animation:bump .4s}
+#hcat,.dog{cursor:pointer}
+.wave .arm{transform-origin:80px 160px;animation:wag .25s ease-in-out 4}
+.sb{animation:pop .35s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+.paw{flex:none;margin-left:auto;width:24px;height:24px;opacity:0;transform:scale(2.2) rotate(-30deg);transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.todo input:checked~.paw{opacity:.85;transform:rotate(-15deg)}
+@keyframes swish{0%,100%{transform:rotate(0)}50%{transform:rotate(-25deg)}}
+@keyframes wake{0%,64%{opacity:0}65%,82%{opacity:1}83%{opacity:0}}
+@keyframes doze{0%,64%{opacity:1}65%,82%{opacity:0}83%{opacity:1}}
+@keyframes swing{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+@keyframes kick{to{transform:translateY(-5px)}}
+@keyframes rise{0%,12%{transform:translateY(34px)}22%,44%{transform:none}48%{transform:translateY(8px)}54%,72%{transform:none}84%,100%{transform:translateY(34px)}}
+@keyframes look{0%,30%{transform:translateX(-2px)}40%,70%{transform:translateX(2px)}80%,100%{transform:none}}
+@keyframes whack{0%,66%{transform:none}76%{transform:rotate(45deg)}82%{transform:rotate(-18deg)}88%{transform:rotate(8deg)}96%,100%{transform:none}}
+@keyframes hit{0%,80%,100%{transform:none}83%{transform:rotate(-8deg) translateX(-4px)}88%{transform:rotate(5deg)}93%{transform:rotate(-2deg)}}
+@keyframes zz{0%{transform:none;opacity:0}20%{opacity:1}100%{transform:translate(10px,-16px);opacity:0}}
+@keyframes breathe{50%{transform:scaleY(1.07)}}
+@keyframes flee{0%{transform:none}30%{transform:translateY(-8px)}45%{transform:none;opacity:1}100%{transform:translate(60px,-40px) rotate(20deg);opacity:0}}
+@keyframes bump{30%{transform:translateY(3px) rotate(var(--tilt,0deg))}}
 @keyframes pop{0%{transform:scale(.92) translateY(14px);opacity:0}60%{transform:scale(1.03) translateY(-3px);opacity:1}100%{transform:none}}
 @keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(440px)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -198,38 +245,85 @@ var S=[
 [7,"HOKA 有樂町店","有樂町 1-7-1|+81 3-6257-5510|11:00~20:00","一位員工對應一位客人,可先量腳;19:50 後可能不讓進店","HOKA 1-7-1 Yurakucho Chiyoda Tokyo"],
 [6,"Dashi Okume 客製高湯包","麻布台 1-2-4|+81 3-6426-5501|10:00~20:00","約 ¥8,000 兩袋(評論);是否需預約待確認;高湯成分帶回台灣先查規定","Dashi Okume Azabudai Hills"],
 [9,"成田 T2 免稅店","Fa-So-La、Laox(衛星廳 3F,8:00~21:30)","出境審查後逛,預留 1.5 小時","Narita Airport Terminal 2"]];
+var WXD={2:"高尾山山上比市區冷",3:"河口湖湖畔風大",5:"鎌倉、江之島海風強",8:"川越老街站著等的時間多,多穿一件",9:"機場室內暖,外套收進手提行李"};
+var BYDAY=false;
 var W=[["首頁","home"],["行程","plan"],["美食","food"],["購物","shop"],["訂票","book"],["住宿","stay"],["退稅","tax"],["天氣","wx"],["待辦","todo"]];
+if(BYDAY)W=[["首頁","home"]].concat(D.map(function(d,k){return ["Day "+(k+1),"d"+(k+1),d[1].split(" ")[0]]}),[["住宿","stay"],["退稅","tax"],["天氣","wx"],["待辦","todo"]]);
 var P=["r","s","y"],cur=0,app=document.getElementById("app"),nav=document.getElementById("nav");
 var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")};
 var M=function(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)};
 var lk=function(u,t){return '<a class="btn" target="_blank" rel="noopener" href="'+u+'">'+t+'</a>'};
 var br=function(s){return esc(s).split("|").join("<br>")};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-W.forEach(function(w){var a=document.createElement("a");a.href="#"+w[1];a.textContent=w[0];a.id="n-"+w[1];nav.appendChild(a)});
-var HERO='<svg viewBox="0 0 360 210" role="img" aria-label="富士山、東京鐵塔、晴空塔、招財貓與偶然出現的博美狗" stroke="#34404F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect width="360" height="210" fill="#A8D3E6" stroke="none"/><g class="cl1"><path d="M-10 56h70a12 12 0 0 0-4-19 15 15 0 0 0-28-2 12 12 0 0 0-38 21z" fill="#F7FBFF"/></g><g class="cl2"><path d="M-10 96h58a10 10 0 0 0-3-16 12 12 0 0 0-23-2 10 10 0 0 0-32 18z" fill="#F7FBFF"/></g><g class="plane"><path d="M236 34h40q9 0 9 6t-9 6h-40z" fill="#F7FBFF"/><path d="M250 34l-8-12h9l12 12M250 46l-8 12h9l12-12" fill="#F7FBFF"/></g><path d="M30 174L130 60l100 114z" fill="#8DB6D8"/><path d="M130 60l-22 28 9-5 7 10 7-9 8 9 7-10 9 5z" fill="#F7FBFF"/><path d="M262 54l-22 120h44z" fill="#D93A31"/><path d="M252 104h20M246 134h32" stroke="#F7FBFF" stroke-width="4" fill="none"/><path d="M262 54V34" fill="none"/><path d="M332 174l3-112h2l3 112z" fill="#E4F1F9"/><ellipse cx="336" cy="104" rx="7" ry="5" fill="#F8E3A0"/><ellipse cx="336" cy="84" rx="5" ry="4" fill="#F8E3A0"/><path d="M337 62V30" fill="none"/><path d="M0 176q60-12 120 0t120 0 120 0v34H0z" fill="#F7FBFF"/><g class="dog"><g transform="translate(212 150)"><circle class="wag" cx="22" cy="4" r="8" fill="#F6C98A" transform="translate(-12 0)"/><ellipse cx="0" cy="14" rx="20" ry="16" fill="#F6C98A"/><circle cx="-6" cy="-6" r="14" fill="#F6C98A"/><path d="M-18-12l1-14 9 8zM6-12l-1-14-9 8z" fill="#F6C98A"/><circle cx="-10" cy="-8" r="1.8" fill="#34404F" stroke="none"/><circle cx="-1" cy="-8" r="1.8" fill="#34404F" stroke="none"/><ellipse cx="-5.5" cy="-2" rx="2.6" ry="1.9" fill="#34404F" stroke="none"/></g></g><ellipse cx="62" cy="168" rx="20" ry="20" fill="#F7FBFF"/><circle cx="62" cy="142" r="15" fill="#F7FBFF"/><g class="ear"><path d="M50 132l-2-14 12 8z" fill="#F6B3AB"/></g><path d="M74 132l2-14-12 8z" fill="#F6B3AB"/><path d="M50 154q12 6 24 0" stroke="#D93A31" stroke-width="5" fill="none"/><circle cx="62" cy="159" r="3.5" fill="#F8E3A0"/><circle cx="56" cy="141" r="1.6" fill="#34404F" stroke="none"/><circle cx="68" cy="141" r="1.6" fill="#34404F" stroke="none"/><path d="M80 160q10-4 8-22" fill="none"/><path class="lf" d="M20 0l6 7 7-3-3 8 7 4-9 2-2 8-5-6-8 4 2-9-7-5 9-1z" fill="#F7FBFF" stroke-width="2"/><path class="lf2" d="M120 0l6 7 7-3-3 8 7 4-9 2-2 8-5-6-8 4 2-9-7-5 9-1z" fill="#F7FBFF" stroke-width="2"/><path class="lf3" d="M310 0l6 7 7-3-3 8 7 4-9 2-2 8-5-6-8 4 2-9-7-5 9-1z" fill="#F7FBFF" stroke-width="2"/></svg>';
+W.forEach(function(w){var a=document.createElement("a");a.href="#"+w[1];if(w[2])a.innerHTML='<small>'+w[2]+'</small>'+w[0];else a.textContent=w[0];a.id="n-"+w[1];nav.appendChild(a)});
+var HERO='<svg viewBox="0 0 360 210" role="img" aria-label="富士山、東京鐵塔、晴空塔、招財貓與偶然出現的博美狗" stroke="#34404F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect width="360" height="210" fill="#A8D3E6" stroke="none"/><g class="cl1"><path d="M-10 56h70a12 12 0 0 0-4-19 15 15 0 0 0-28-2 12 12 0 0 0-38 21z" fill="#F7FBFF"/></g><g class="cl2"><path d="M-10 96h58a10 10 0 0 0-3-16 12 12 0 0 0-23-2 10 10 0 0 0-32 18z" fill="#F7FBFF"/></g><g class="plane"><path d="M236 34h40q9 0 9 6t-9 6h-40z" fill="#F7FBFF"/><path d="M250 34l-8-12h9l12 12M250 46l-8 12h9l12-12" fill="#F7FBFF"/></g><path d="M30 174L130 60l100 114z" fill="#8DB6D8"/><path d="M130 60l-22 28 9-5 7 10 7-9 8 9 7-10 9 5z" fill="#F7FBFF"/><path d="M262 54l-22 120h44z" fill="#D93A31"/><path d="M252 104h20M246 134h32" stroke="#F7FBFF" stroke-width="4" fill="none"/><path d="M262 54V34" fill="none"/><path d="M332 174l3-112h2l3 112z" fill="#E4F1F9"/><ellipse cx="336" cy="104" rx="7" ry="5" fill="#F8E3A0"/><ellipse cx="336" cy="84" rx="5" ry="4" fill="#F8E3A0"/><path d="M337 62V30" fill="none"/><path d="M0 176q60-12 120 0t120 0 120 0v34H0z" fill="#F7FBFF"/><g class="dog"><g transform="translate(212 150)"><circle class="wag" cx="22" cy="4" r="8" fill="#F6C98A" transform="translate(-12 0)"/><ellipse cx="0" cy="14" rx="20" ry="16" fill="#F6C98A"/><circle cx="-6" cy="-6" r="14" fill="#F6C98A"/><path d="M-18-12l1-14 9 8zM6-12l-1-14-9 8z" fill="#F6C98A"/><circle cx="-10" cy="-8" r="1.8" fill="#34404F" stroke="none"/><circle cx="-1" cy="-8" r="1.8" fill="#34404F" stroke="none"/><ellipse cx="-5.5" cy="-2" rx="2.6" ry="1.9" fill="#34404F" stroke="none"/></g></g><g id="hcat"><ellipse cx="62" cy="168" rx="20" ry="20" fill="#F7FBFF"/><circle cx="62" cy="142" r="15" fill="#F7FBFF"/><g class="ear"><path d="M50 132l-2-14 12 8z" fill="#F6B3AB"/></g><path d="M74 132l2-14-12 8z" fill="#F6B3AB"/><path d="M50 154q12 6 24 0" stroke="#D93A31" stroke-width="5" fill="none"/><circle cx="62" cy="159" r="3.5" fill="#F8E3A0"/><circle cx="56" cy="141" r="1.6" fill="#34404F" stroke="none"/><circle cx="68" cy="141" r="1.6" fill="#34404F" stroke="none"/><path class="arm" d="M80 160q10-4 8-22" fill="none"/></g><path class="lf" d="M20 0l6 7 7-3-3 8 7 4-9 2-2 8-5-6-8 4 2-9-7-5 9-1z" fill="#F7FBFF" stroke-width="2"/><path class="lf2" d="M120 0l6 7 7-3-3 8 7 4-9 2-2 8-5-6-8 4 2-9-7-5 9-1z" fill="#F7FBFF" stroke-width="2"/><path class="lf3" d="M310 0l6 7 7-3-3 8 7 4-9 2-2 8-5-6-8 4 2-9-7-5 9-1z" fill="#F7FBFF" stroke-width="2"/></svg>';
+var NOTE='<p class="note">營業時間與票價為查詢時的資料,出發前請再確認。標「待確認」的是尚未查到的資訊。</p>';
+function rt(d){var st=["Hotel Metropolitan Tokyo Ikebukuro"];d[2].forEach(function(x){if(x[3]&&st.indexOf(x[3])<0)st.push(x[3])});return lk("https://www.google.com/maps/dir/"+st.map(encodeURIComponent).join("/")+"/","開啟當日路線")}
+function tl(d){return '<ol class="tl">'+d[2].map(function(x){return '<li><div class="t">'+esc(x[0])+'</div><div class="n">'+esc(x[1])+'</div>'+(x[2]?'<div class="d">'+br(x[2])+'</div>':'')+(x[3]?lk(M(x[3]),"地圖"):'')+'</li>'}).join("")+'</ol>'}
+function fdI(f){return '<div class="fd"><span class="pill '+P[f[0]%3]+'">Day '+f[0]+'|'+D[f[0]-1][1]+'</span><b>'+esc(f[1])+'</b><div class="d">'+br(f[2])+'</div>'+lk(M(f[3]),"地圖")+lk("https://www.google.com/search?tbm=isch&q="+encodeURIComponent(f[3]+" food"),"照片")+'</div>'}
+function shC(s){return '<div class="card"><span class="pill '+P[s[0]%3]+'">Day '+s[0]+'</span><h3>'+esc(s[1])+'</h3><div class="d">'+br(s[2])+'</div><p class="d">'+esc(s[3])+'</p>'+lk(M(s[4]),"地圖")+'</div>'}
+function bkI(b){return '<div class="fd"><b>'+esc(b[0])+'</b><div class="d">'+br(b[1])+'</div>'+lk(b[2],esc(b[3]))+'</div>'}
 var PG={
 home:function(){var n=new Date(),st=new Date("2027-01-28T00:00:00+08:00"),en=new Date("2027-02-06T00:00:00+08:00");
 var c=n>=en?"旅程結束,歡迎回家":n>=st?"旅程進行中":"出發倒數 <strong>"+Math.ceil((st-n)/864e5)+"</strong> 天";
 return '<div class="card hero">'+HERO+'<div class="t"><h1>東京趴趴走</h1><p class="sub">池袋・富士山・鎌倉・川越・銀座<br>1/28(四)至 2/5(五)</p><div class="count" aria-live="polite">'+c+'</div></div></div><h2>航班</h2>'+
 '<div class="card"><span class="pill s">去程　1/28(四)</span><div class="fl"><div class="ap"><b>台灣</b>出發</div><div class="mid">飛機</div><div class="ap"><b>NRT</b>成田 T2</div></div><span class="pill">降落 15:20</span><span class="pill">利木津巴士 17 號月台</span></div>'+
-'<div class="card"><span class="pill r">回程　2/5(五)</span><div class="fl"><div class="ap"><b>NRT</b>成田 T2</div><div class="mid">飛機</div><div class="ap"><b>台灣</b>抵達</div></div><span class="pill">起飛 13:45</span><span class="pill">計程車 8:30 出發</span></div>'},
-plan:function(){var d=D[cur],st=["Hotel Metropolitan Tokyo Ikebukuro"];d[2].forEach(function(x){if(x[3]&&st.indexOf(x[3])<0)st.push(x[3])});
-var h='<h2>每日行程</h2><div class="days">';
+'<div class="card"><span class="pill r">回程　2/5(五)</span><div class="fl"><div class="ap"><b>NRT</b>成田 T2</div><div class="mid">飛機</div><div class="ap"><b>台灣</b>抵達</div></div><span class="pill">起飛 13:45</span><span class="pill">計程車 8:30 出發</span></div>'+
+(BYDAY?'<h2>九天一覽</h2>'+D.map(function(d,k){return '<a class="card" href="#d'+(k+1)+'"><span class="pill '+P[(k+1)%3]+'">Day '+(k+1)+'|'+esc(d[1])+'</span><b>'+esc(d[0])+'</b></a>'}).join(""):'')},
+plan:function(){var d=D[cur],h='<h2>每日行程</h2><div class="days">';
 D.forEach(function(x,k){h+='<a class="day" href="#d'+(k+1)+'" aria-selected="'+(k==cur)+'"><small>'+x[1].split(" ")[0]+'</small><b>Day '+(k+1)+'</b></a>'});
-h+='</div><div class="dh">Day '+(cur+1)+'|'+esc(d[0])+'</div>'+lk("https://www.google.com/maps/dir/"+st.map(encodeURIComponent).join("/")+"/","開啟當日路線")+'<ol class="tl">';
-d[2].forEach(function(x){h+='<li><div class="t">'+esc(x[0])+'</div><div class="n">'+esc(x[1])+'</div>'+(x[2]?'<div class="d">'+br(x[2])+'</div>':'')+(x[3]?lk(M(x[3]),"地圖"):'')+'</li>'});
-return h+'</ol><p class="note">營業時間與票價為查詢時的資料,出發前請再確認。標「待確認」的是尚未查到的資訊。</p>'},
-food:function(){var h='<h2>美食</h2><p class="d">餐點整理自評論,以現場菜單為準。「照片」會開啟 Google 圖片搜尋。</p><div class="card">';
-F.forEach(function(f){h+='<div class="fd"><span class="pill '+P[f[0]%3]+'">Day '+f[0]+'|'+D[f[0]-1][1]+'</span><b>'+esc(f[1])+'</b><div class="d">'+br(f[2])+'</div>'+lk(M(f[3]),"地圖")+lk("https://www.google.com/search?tbm=isch&q="+encodeURIComponent(f[3]+" food"),"照片")+'</div>'});return h+'</div>'},
-shop:function(){var h='<h2>購物</h2>';S.forEach(function(s){h+='<div class="card"><span class="pill '+P[s[0]%3]+'">Day '+s[0]+'</span><h3>'+esc(s[1])+'</h3><div class="d">'+br(s[2])+'</div><p class="d">'+esc(s[3])+'</p>'+lk(M(s[4]),"地圖")+'</div>'});return h},
-book:function(){var h='<h2>訂票連結</h2><p class="d">價格與班次出發前請在官網確認。</p><div class="card">';B.forEach(function(b){h+='<div class="fd"><b>'+esc(b[0])+'</b><div class="d">'+br(b[1])+'</div>'+lk(b[2],esc(b[3]))+'</div>'});return h+'</div>'},
+return h+'</div><div class="dh">Day '+(cur+1)+'|'+esc(d[0])+'</div>'+rt(d)+tl(d)+NOTE},
+day:function(){var d=D[cur],n=cur+1,dt=d[1].split(" ")[0],re=new RegExp("(^|[^0-9])"+dt+"($|[^0-9])"),
+f=F.filter(function(x){return x[0]===n}),s=S.filter(function(x){return x[0]===n}),b=B.filter(function(x){return x[0].indexOf("Day "+n+"|")===0}),t=[];
+T.forEach(function(x,k){if(re.test(x))t.push('<li'+(store("t"+k)==="1"?' style="text-decoration:line-through;opacity:.55"':'')+'>'+esc(x)+'</li>')});
+var h='<h2>Day '+n+'|'+esc(d[0])+'</h2><div class="dh">'+esc(d[1])+(WXD[n]?'<small>天氣提醒:'+esc(WXD[n])+'</small>':'')+'</div>'+rt(d)+tl(d);
+if(f.length)h+='<h2>美食</h2><div class="card">'+f.map(fdI).join("")+'</div>';
+if(s.length)h+='<h2>購物</h2>'+s.map(shC).join("");
+if(b.length)h+='<h2>訂票</h2><div class="card">'+b.map(bkI).join("")+'</div>';
+if(t.length)h+='<h2>出發前要搞定</h2><div class="card"><ul class="st">'+t.join("")+'</ul>'+'<a class="btn" href="#todo">到待辦清單</a>'+'</div>';
+return h+'<div class="pn">'+(n>1?'<a class="btn" href="#d'+(n-1)+'">← Day '+(n-1)+'</a>':'<span></span>')+(n<D.length?'<a class="btn" href="#d'+(n+1)+'">Day '+(n+1)+' →</a>':'')+'</div>'+NOTE},
+food:function(){return '<h2>美食</h2><p class="d">餐點整理自評論,以現場菜單為準。「照片」會開啟 Google 圖片搜尋。</p><div class="card">'+F.map(fdI).join("")+'</div>'},
+shop:function(){return '<h2>購物</h2>'+S.map(shC).join("")},
+book:function(){return '<h2>訂票連結</h2><p class="d">價格與班次出發前請在官網確認。</p><div class="card">'+B.map(bkI).join("")+'</div>'},
 stay:function(){return '<h2>住宿</h2><div class="card"><h3>東京大都會大飯店</h3><p class="d">Hotel Metropolitan Tokyo(池袋)<br>入住 1/28(四) 至 2/5(五),共 8 晚<br>地址:東京都豐島區西池袋 1-6-1<br>交通:JR 池袋站「大都會口」步行約 1 分鐘(7:00~23:00),其餘時間走西口(南)約 3 分鐘<br>2/5 8:15 退房,8:30 計程車出發<br>入住與退房時間請看訂房確認信</p>'+lk(M("Hotel Metropolitan Tokyo Ikebukuro"),"在 Google 地圖開啟")+'</div>'},
 tax:function(){return '<h2>退稅</h2><div class="card"><h3>一句話看懂</h3><p>2026/11/1 起日本退稅改新制:買東西時先付含稅價,退稅金額事後才退。出境前要在機場刷護照確認,錢才會退給你。</p></div><div class="card"><h3>4 步驟</h3><ol class="st"><li><b>店裡結帳</b>:給店員護照,付含稅價,拿收據與 QR 碼。</li><li><b>註冊退稅帳號</b>:掃 QR 碼,晚上回飯店慢慢弄也可以。要準備護照、上陸許可貼紙、英文住址、能收簡訊的手機。</li><li><b>機場刷護照</b>:2/5 到成田 T2,先不要託運行李,到海關自助機刷護照。綠燈完成;紅燈把收據和商品帶去查驗櫃台。</li><li><b>領錢</b>:退回信用卡,或在 T2 3 樓 Cash Japan 領現金(6:00~23:00)。</li></ol></div><div class="card ok"><h3>可以退的條件</h3><ul class="st"><li>要有護照,而且是買東西的本人</li><li>同一間店、同一天未稅滿 ¥5,000(含稅 ¥5,500)</li><li>店門口有 Tax-free 標示</li><li>商品要自己帶出日本</li></ul></div><div class="card no"><h3>千萬不要</h3><ul class="st"><li>收據要留到離開日本</li><li>消耗品(藥妝、食品)出境前不可拆封</li><li>同一張收據少一件,整張都不退:LV、BAO BAO、HOKA 的商品都放手提行李</li><li>先完成退稅確認,才託運行李</li></ul></div><p class="note">整理自新聞報導與網友實測。新制度剛開始,以日本海關與現場為準。</p>'},
-wx:function(){return '<h2>天氣</h2><div class="card"><h3>1 月底到 2 月初的東京</h3><p>一般氣候約 2~10°C,早晚很冷,空氣乾燥。富士山河口湖更冷,可能在 0°C 上下甚至更低。出發前 3 天再看一次預報。</p>'+lk("https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=130000","氣象廳東京預報")+lk("https://www.google.com/search?q=Tokyo+weather","Google 東京天氣")+lk("https://www.google.com/search?q=%E6%B2%B3%E5%8F%A3%E6%B9%96+%E5%A4%A9%E6%B0%A3","河口湖天氣")+'</div><div class="card"><h3>冬季穿搭</h3><ul class="st"><li>洋蔥式穿法:發熱衣 + 毛衣 + 防風外套</li><li>圍巾、手套、帽子、暖暖包</li><li>防滑鞋(高尾山、河口湖路面可能結冰)</li><li>護唇膏、乳液,室內暖氣很乾</li></ul></div><div class="card"><h3>各日提醒</h3><ul class="st"><li>Day 2 高尾山山上比市區冷</li><li>Day 3 河口湖湖畔風大</li><li>Day 5 鎌倉、江之島海風強</li><li>Day 8 川越老街站著等的時間多,多穿一件</li><li>Day 9 機場室內暖,外套收進手提行李</li></ul></div>'},
-todo:function(){var h='<h2>待辦</h2><p class="d" id="prog"></p><div class="todo">';T.forEach(function(t,k){h+='<label><input type="checkbox" data-k="'+k+'"'+(store("t"+k)==="1"?" checked":"")+'><span class="bx"></span><span class="tx">'+esc(t)+'</span></label>'});return h+'</div>'}};
-function route(){var h=location.hash.slice(1)||"home",m=/^d([1-9])$/.exec(h);if(m){cur=+m[1]-1;h="plan"}if(!PG[h])h="home";
-app.innerHTML=PG[h]();app.style.animation="none";void app.offsetWidth;app.style.animation="";
-W.forEach(function(w){var a=document.getElementById("n-"+w[1]);if(w[1]===h){a.setAttribute("aria-current","page");a.scrollIntoView&&a.scrollIntoView({inline:"center",block:"nearest"})}else a.removeAttribute("aria-current")});
+wx:function(){return '<h2>天氣</h2><div class="card"><h3>1 月底到 2 月初的東京</h3><p>一般氣候約 2~10°C,早晚很冷,空氣乾燥。富士山河口湖更冷,可能在 0°C 上下甚至更低。出發前 3 天再看一次預報。</p>'+lk("https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=130000","氣象廳東京預報")+lk("https://www.google.com/search?q=Tokyo+weather","Google 東京天氣")+lk("https://www.google.com/search?q=%E6%B2%B3%E5%8F%A3%E6%B9%96+%E5%A4%A9%E6%B0%A3","河口湖天氣")+'</div><div class="card"><h3>冬季穿搭</h3><ul class="st"><li>洋蔥式穿法:發熱衣 + 毛衣 + 防風外套</li><li>圍巾、手套、帽子、暖暖包</li><li>防滑鞋(高尾山、河口湖路面可能結冰)</li><li>護唇膏、乳液,室內暖氣很乾</li></ul></div><div class="card"><h3>各日提醒</h3><ul class="st">'+Object.keys(WXD).map(function(k){return '<li>Day '+k+' '+esc(WXD[k])+'</li>'}).join("")+'</ul></div>'},
+todo:function(){var h='<h2>待辦</h2><p class="d" id="prog"></p><div class="todo">';T.forEach(function(t,k){h+='<label><input type="checkbox" data-k="'+k+'"'+(store("t"+k)==="1"?" checked":"")+'><span class="bx"></span><span class="tx">'+esc(t)+'</span>'+PAW+'</label>'});return h+'</div>'}};
+var IK="#34404F",WH="#F7FBFF",PK="#F6B3AB",RD="#D93A31",YL="#F8E3A0",DG="#F6C98A";
+var PAW='<svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><g fill="'+RD+'"><ellipse cx="12" cy="16" rx="6" ry="5"/><circle cx="5" cy="9" r="2.4"/><circle cx="9.5" cy="5" r="2.4"/><circle cx="14.5" cy="5" r="2.4"/><circle cx="19" cy="9" r="2.4"/></g></svg>';
+function sv(vb,b){return '<svg viewBox="'+vb+'" stroke="'+IK+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+b+'</svg>'}
+function lb(d,w){return '<path d="'+d+'" fill="none" stroke-width="'+(w+6)+'"/><path d="'+d+'" fill="none" stroke="'+WH+'" stroke-width="'+w+'"/>'}
+function dt(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||2.2)+'" fill="'+IK+'" stroke="none"/>'}
+function mo(x,y){return '<path d="M'+(x-3)+' '+y+'q1.5 2 3 0q1.5 2 3 0" fill="none" stroke-width="1.5"/>'}
+function co(x,y){return '<path d="M'+(x-9)+' '+y+'q9 5 18 0" stroke="'+RD+'" stroke-width="4" fill="none"/><circle cx="'+x+'" cy="'+(y+3)+'" r="2.6" fill="'+YL+'" stroke-width="2"/>'}
+var ART={
+lie:sv("0 0 90 50",'<g class="tw">'+lb("M72 40q14 4 10 18t6 14",4)+'</g><path d="M8 48q0-26 36-26t36 26z" fill="'+WH+'"/><path d="M11 22l-1-13 10 7zM33 22l1-13-10 7z" fill="'+PK+'"/><circle cx="22" cy="28" r="13" fill="'+WH+'"/><g class="ec"><path d="M15 28q3 3 6 0M24 28q3 3 6 0" fill="none" stroke-width="2"/></g><g class="eo">'+dt(18,28)+dt(27,28)+'</g>'+mo(22.5,33)+co(22,38)+'<ellipse cx="13" cy="46" rx="7" ry="4" fill="'+WH+'"/><ellipse cx="29" cy="47" rx="7" ry="4" fill="'+WH+'"/>'),
+hang:sv("0 0 50 92",lb("M31 64q14 6 7 22",4)+'<ellipse class="k1" cx="19" cy="76" rx="5" ry="7" fill="'+WH+'"/><ellipse class="k2" cx="31" cy="76" rx="5" ry="7" fill="'+WH+'"/><ellipse cx="25" cy="56" rx="12" ry="17" fill="'+WH+'"/>'+lb("M17 42L16 9",4)+lb("M33 42L34 9",4)+'<path d="M15 23l-2-12 9 6zM35 23l2-12-9 6z" fill="'+PK+'"/><circle cx="25" cy="29" r="12" fill="'+WH+'"/>'+dt(20,28,2.6)+dt(30,28,2.6)+mo(25,33)+co(25,39)+'<ellipse cx="16" cy="7" rx="6" ry="4.5" fill="'+WH+'"/><ellipse cx="34" cy="7" rx="6" ry="4.5" fill="'+WH+'"/>'),
+bat:sv("0 0 50 50",lb("M44 46q10-4 4-18",4)+'<ellipse cx="33" cy="38" rx="13" ry="11" fill="'+WH+'"/><ellipse cx="40" cy="48" rx="5" ry="3" fill="'+WH+'"/><ellipse cx="29" cy="48" rx="5" ry="3" fill="'+WH+'"/><path d="M15 14l0-12 9 7zM33 14l1-12-9 7z" fill="'+PK+'"/><circle cx="24" cy="19" r="11" fill="'+WH+'"/>'+dt(18,19)+dt(26,19)+mo(22,24)+co(24,28)+'<g class="pw">'+lb("M26 33L13 42",4)+'<circle cx="11" cy="43" r="4.5" fill="'+WH+'"/></g>'),
+peek:sv("0 0 46 36",'<path d="M12 18l-1-13 10 7zM34 18l1-13-10 7z" fill="'+PK+'"/><circle cx="23" cy="24" r="12" fill="'+WH+'"/><g class="ey">'+dt(18,23)+dt(28,23)+'</g>'+mo(23,28)+'<ellipse cx="9" cy="33" rx="6" ry="4" fill="'+WH+'"/><ellipse cx="37" cy="33" rx="6" ry="4" fill="'+WH+'"/>'),
+pup:sv("0 0 70 40",'<text class="zz" x="22" y="8" font-size="11" fill="'+IK+'" stroke="none">z</text><text class="zz2" x="28" y="4" font-size="9" fill="'+IK+'" stroke="none">z</text><g class="br"><circle cx="61" cy="20" r="8" fill="'+DG+'"/><path d="M14 40q0-24 26-24t26 24z" fill="'+DG+'"/></g><path d="M7 21l0-11 8 6zM19 18l5-10 2 11z" fill="'+DG+'"/><circle cx="16" cy="28" r="11" fill="'+DG+'"/><path d="M10 28q2 2 4 0M17 28q2 2 4 0" fill="none" stroke-width="1.8"/><ellipse cx="15.5" cy="32" rx="2.2" ry="1.6" fill="'+IK+'" stroke="none"/><ellipse cx="10" cy="38" rx="6" ry="3" fill="'+DG+'"/>')};
+var petT;
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function spots(){return [].slice.call(app.querySelectorAll(".card:not(.hero),.tl li,.todo label")).filter(function(c){return !c.querySelector(".pet")}).slice(0,8)}
+function put(el,k){var p=document.createElement("span"),x=12+Math.random()*58;p.className="pet "+k;p.setAttribute("aria-hidden","true");p.innerHTML=ART[k];
+if(k==="bat"){el.parentNode.insertBefore(p,el.nextSibling);el.classList.add("hit")}
+else{p.style.left=x+"%";el.appendChild(p);el.classList.add("has-"+k);el.style.setProperty("--tilt",(x<35?-1:1)*(k==="hang"?.9:.5)+"deg")}
+p.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();shoo(p,el,k)})}
+function shoo(p,el,k){if(p.classList.contains("flee"))return;var b=document.createElement("b");b.className="bub";b.textContent=pick(k==="pup"?["汪！","汪汪～","嗚…被吵醒"]:["喵！","喵嗚～","哈！","咪？"]);p.appendChild(b);p.classList.add("flee");el.classList.add("bump");
+setTimeout(function(){p.remove();el.classList.remove("bump","hit","has-"+k);el.style.removeProperty("--tilt")},900);
+if(k!=="pup")petT=setTimeout(cat,7000)}
+function cat(){var c=spots(),b=[].slice.call(app.querySelectorAll(".card .btn,.tl .btn")).slice(0,10),k=pick(b.length?["lie","hang","peek","bat","bat"]:["lie","hang","peek"]);
+if(k==="bat")put(pick(b),k);else if(c.length)put(pick(c),k)}
+function pets(){clearTimeout(petT);cat();if(Math.random()<.4){var c=spots();if(c.length)put(pick(c),"pup")}}
+app.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("#hcat,.dog");if(!s)return;var g0=s.ownerSVGElement,c=s.id==="hcat";
+if(c){s.classList.remove("wave");void s.getBoundingClientRect();s.classList.add("wave")}
+g0.insertAdjacentHTML("beforeend",'<g class="sb" stroke-width="2.5"><rect x="'+(c?70:178)+'" y="'+(c?96:98)+'" width="52" height="26" rx="13" fill="'+WH+'"/><text x="'+(c?96:204)+'" y="'+(c?114:116)+'" text-anchor="middle" font-size="14" fill="'+IK+'" stroke="none">'+pick(c?["喵～","喵！","咪？"]:["汪！","汪汪！"])+'</text></g>');
+var g=g0.lastElementChild;setTimeout(function(){g.remove()},1300)});
+function route(){var h=location.hash.slice(1)||"home",m=/^d([1-9])$/.exec(h),on=h;
+if(m){cur=+m[1]-1;h=BYDAY?"day":"plan";if(!BYDAY)on=h}
+if(!PG[h]||(h==="day"&&!m)||(BYDAY&&h==="plan"))h=on="home";
+app.innerHTML=PG[h]();app.style.animation="none";void app.offsetWidth;app.style.animation="";pets();
+W.forEach(function(w){var a=document.getElementById("n-"+w[1]);if(w[1]===on){a.setAttribute("aria-current","page");a.scrollIntoView&&a.scrollIntoView({inline:"center",block:"nearest"})}else a.removeAttribute("aria-current")});
 window.scrollTo(0,0);prog()}
 function prog(){var p=document.getElementById("prog");if(p)p.textContent="已完成 "+app.querySelectorAll("input:checked").length+" / "+T.length}
 app.addEventListener("change",function(e){var k=e.target.getAttribute("data-k");if(k!==null){store("t"+k,e.target.checked?"1":"0");prog()}});
