@@ -128,6 +128,22 @@ a.card{display:block;color:var(--ink);text-decoration:none}a.card b{display:bloc
 @keyframes bob2{50%{transform:rotate(6deg)}}
 @keyframes shove{0%,20%{transform:none}55%,65%{transform:translateX(-7px)}80%,100%{transform:none}}
 @keyframes pushd{0%,30%{transform:none}60%{transform:translateX(-7px) rotate(-5deg)}66%{transform:translateX(-9px) rotate(-9deg)}80%,100%{transform:none}}
+.pet.cuddle{top:-45px;width:92px}.has-cuddle{margin-top:38px!important;transform:rotate(var(--tilt))}
+.pet.pile{top:-52px;width:80px}.has-pile{margin-top:46px!important}
+.pet.chase{top:-37px;width:96px;animation:run 7s linear infinite}.has-chase{margin-top:30px!important}
+.pet.chase svg{animation:gallop .25s ease-in-out infinite alternate}
+.pet .pat{animation:pat 2s ease-in-out infinite}
+.pet .ht{transform-box:fill-box;transform-origin:center;animation:heart 3s ease-in-out infinite}
+@keyframes run{0%{transform:none}46%{transform:translateX(150%)}50%{transform:translateX(150%) scaleX(-1)}96%{transform:scaleX(-1)}100%{transform:none}}
+@keyframes gallop{to{transform:translateY(-3px)}}
+@keyframes pat{0%,70%,100%{transform:none}80%{transform:translateY(-3px)}90%{transform:translateY(1px)}}
+@keyframes heart{0%{opacity:0;transform:none}30%{opacity:1}100%{opacity:0;transform:translateY(-12px) scale(1.3)}}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0}.seg span{display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:2px 16px;min-height:40px;line-height:30px}
+.seg input:checked+span{background:var(--red);color:#fff}
+.opt .tx small{display:block;font-size:13px;opacity:.75}
+.opt input:checked~.tx{text-decoration:none;opacity:1}.opt input:not(:checked)~.tx{opacity:.5}
+.pv{flex:none;margin-left:auto;font:inherit;font-size:14px;cursor:pointer;border:3px solid var(--ink);border-radius:999px;padding:4px 14px;background:var(--sky);color:var(--on)}
 .pet.flee{animation:flee .9s ease-in forwards!important}
 .bump{animation:bump .4s}
 #hcat,.dog{cursor:pointer}
@@ -279,8 +295,8 @@ var S=[
 [9,"成田 T2 免稅店","Fa-So-La、Laox(衛星廳 3F,8:00~21:30)","出境審查後逛,預留 1.5 小時","Narita Airport Terminal 2"]];
 var WXD={2:"高尾山山上比市區冷",3:"河口湖湖畔風大",5:"鎌倉、江之島海風強",8:"川越老街站著等的時間多,多穿一件",9:"機場室內暖,外套收進手提行李"};
 var BYDAY=true;
-var W=[["首頁","home"],["行程","plan"],["美食","food"],["購物","shop"],["訂票","book"],["住宿","stay"],["退稅","tax"],["天氣","wx"],["待辦","todo"]];
-if(BYDAY)W=[["首頁","home"]].concat(D.map(function(d,k){return ["Day "+(k+1),"d"+(k+1),d[1].split(" ")[0]]}),[["住宿","stay"],["退稅","tax"],["天氣","wx"],["待辦","todo"]]);
+var W=[["首頁","home"],["行程","plan"],["美食","food"],["購物","shop"],["訂票","book"],["住宿","stay"],["退稅","tax"],["天氣","wx"],["待辦","todo"],["小動物","pets"]];
+if(BYDAY)W=[["首頁","home"]].concat(D.map(function(d,k){return ["Day "+(k+1),"d"+(k+1),d[1].split(" ")[0]]}),[["住宿","stay"],["退稅","tax"],["天氣","wx"],["待辦","todo"],["小動物","pets"]]);
 var P=["r","s","y"],cur=0,app=document.getElementById("app"),nav=document.getElementById("nav");
 var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")};
 var M=function(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)};
@@ -320,6 +336,9 @@ book:function(){return '<h2>訂票連結</h2><p class="d">價格與班次出發�
 stay:function(){return '<h2>住宿</h2><div class="card"><h3>東京大都會大飯店</h3><p class="d">Hotel Metropolitan Tokyo(池袋)<br>入住 1/28(四) 至 2/5(五),共 8 晚<br>地址:東京都豐島區西池袋 1-6-1<br>交通:JR 池袋站「大都會口」步行約 1 分鐘(7:00~23:00),其餘時間走西口(南)約 3 分鐘<br>2/5 8:15 退房,8:30 計程車出發<br>入住與退房時間請看訂房確認信</p>'+lk(M("Hotel Metropolitan Tokyo Ikebukuro"),"在 Google 地圖開啟")+'</div>'},
 tax:function(){return '<h2>退稅</h2><div class="card"><h3>一句話看懂</h3><p>2026/11/1 起日本退稅改新制:買東西時先付含稅價,退稅金額事後才退。出境前要在機場刷護照確認,錢才會退給你。</p></div><div class="card"><h3>4 步驟</h3><ol class="st"><li><b>店裡結帳</b>:給店員護照,付含稅價,拿收據與 QR 碼。</li><li><b>註冊退稅帳號</b>:掃 QR 碼,晚上回飯店慢慢弄也可以。要準備護照、上陸許可貼紙、英文住址、能收簡訊的手機。</li><li><b>機場刷護照</b>:2/5 到成田 T2,先不要託運行李,到海關自助機刷護照。綠燈完成;紅燈把收據和商品帶去查驗櫃台。</li><li><b>領錢</b>:退回信用卡,或在 T2 3 樓 Cash Japan 領現金(6:00~23:00)。</li></ol></div><div class="card ok"><h3>可以退的條件</h3><ul class="st"><li>要有護照,而且是買東西的本人</li><li>同一間店、同一天未稅滿 ¥5,000(含稅 ¥5,500)</li><li>店門口有 Tax-free 標示</li><li>商品要自己帶出日本</li></ul></div><div class="card no"><h3>千萬不要</h3><ul class="st"><li>收據要留到離開日本</li><li>消耗品(藥妝、食品)出境前不可拆封</li><li>同一張收據少一件,整張都不退:LV、BAO BAO、HOKA 的商品都放手提行李</li><li>先完成退稅確認,才託運行李</li></ul></div><p class="note">整理自新聞報導與網友實測。新制度剛開始,以日本海關與現場為準。</p>'},
 wx:function(){return '<h2>天氣</h2><div class="card"><h3>1 月底到 2 月初的東京</h3><p>一般氣候約 2~10°C,早晚很冷,空氣乾燥。富士山河口湖更冷,可能在 0°C 上下甚至更低。出發前 3 天再看一次預報。</p>'+lk("https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=130000","氣象廳東京預報")+lk("https://www.google.com/search?q=Tokyo+weather","Google 東京天氣")+lk("https://www.google.com/search?q=%E6%B2%B3%E5%8F%A3%E6%B9%96+%E5%A4%A9%E6%B0%A3","河口湖天氣")+'</div><div class="card"><h3>冬季穿搭</h3><ul class="st"><li>洋蔥式穿法:發熱衣 + 毛衣 + 防風外套</li><li>圍巾、手套、帽子、暖暖包</li><li>防滑鞋(高尾山、河口湖路面可能結冰)</li><li>護唇膏、乳液,室內暖氣很乾</li></ul></div><div class="card"><h3>各日提醒</h3><ul class="st">'+Object.keys(WXD).map(function(k){return '<li>Day '+k+' '+esc(WXD[k])+'</li>'}).join("")+'</ul></div>'},
+pets:function(){var h='<h2>小動物設定</h2><div class="card" id="demo"><h3>示範區</h3><p class="d">按下面的「示範」看這招長怎樣，點小動物牠會跑掉。</p><span class="btn">地圖</span></div><div class="card"><h3>出現頻率</h3><div class="seg">'+["關掉","少","正常","很多"].map(function(t,i){return '<label><input type="radio" name="pf" value="'+i+'"'+(CFG.f==i?" checked":"")+'><span>'+t+'</span></label>'}).join("")+'</div><p class="d">「很多」會讓三隻每頁都出來，一起玩的場景也比較常出現。</p></div>';
+GR.forEach(function(g){h+='<h2>'+g[0]+'</h2><div class="todo opt">'+g[1].map(function(k){return '<label><input type="checkbox" data-pk="'+k+'"'+(CFG.off.indexOf(k)<0?" checked":"")+'><span class="bx"></span><span class="tx">'+NM[k][0]+'<small>'+NM[k][1]+'</small></span><button type="button" class="pv" data-demo="'+k+'">示範</button></label>'}).join("")+'</div>'});
+return h+'<p class="note">勾掉的招式就不會出現。設定只存在這台裝置的瀏覽器裡。</p>'},
 todo:function(){var h='<h2>待辦</h2><p class="d" id="prog"></p><div class="todo">';T.forEach(function(t,k){h+='<label><input type="checkbox" data-k="'+k+'"'+(store("t"+k)==="1"?" checked":"")+'><span class="bx"></span><span class="tx">'+esc(t)+'</span>'+PAW+'</label>'});return h+'</div>'}};
 var IK="#34404F",WH="#F7FBFF",PK="#F6B3AB",RD="#D93A31",YL="#F8E3A0",
 WE="#D8CCD4",BL="#8DB4E2",NS="#F2A0AE",MG="#E0457B",PB="#F7A8C4",
@@ -365,26 +384,46 @@ ART.tug=sv("0 0 58 46",dogS('<path d="M5 16l3 2-3 2M17 16l-3 2 3 2" fill="none" 
 ART.butt=sv("0 0 46 36",'<g class="wg" style="transform-origin:23px 20px">'+fl(23,8,8,7,CR,6)+'</g><ellipse class="k1" cx="12" cy="18" rx="5" ry="7" fill="'+CR+'"/><ellipse class="k2" cx="34" cy="18" rx="5" ry="7" fill="'+CR+'"/>'+fl(23,30,13,13,CR,8));
 /* 首頁插畫：大橘貓躺在富士山腳下耍廢 */
 HERO=HERO.replace('<g id="hcat">','<g id="hcat2"><g class="htf">'+lb("M176 182q10-6 8-18t6-10",5,OR)+'</g>'+lb("M170 190L190 196",5,OR)+'<ellipse cx="150" cy="185" rx="30" ry="12" fill="'+OR+'"/><ellipse cx="152" cy="191" rx="16" ry="4" fill="'+OB+'" stroke="none"/><path d="M140 174q3 4 1 8M150 173q3 4 1 8M160 174q3 4 1 8" stroke="'+OS+'" stroke-width="2" fill="none"/>'+lb("M128 192L110 196",5,OR)+'<g transform="rotate(-15 122 176)">'+ch(122,176,13,"o","o")+co(122,188,"o")+'</g></g><g id="hcat">');
-var petT,petD,petO,DOGK=["pup","spin","butt","tug"],ORK=["sprawl","groom","push"],SIDE={bat:"hit",tug:"tugd",push:"pushd"};
+/* 三隻一起：白貓手搭橘貓、三隻疊著睡、狗追白貓 */
+ART.cuddle=sv("0 0 110 56",'<path class="ht" d="M64 5c-2-3-6-1-4 2l4 4 4-4c2-3-2-5-4-2z" fill="'+MG+'" stroke-width="1.5"/>'+lb("M84 34q10-2 8-14",4,WE)+'<path d="M42 40q0-26 22-26t22 26z" fill="'+WH+'"/>'+ch(46,19,11,"w","b")+co(46,29,"w")+'<g class="tf" style="transform-origin:94px 44px">'+lb("M94 44q8-6 6-16t6-10",5,OR)+'</g>'+lb("M88 50L105 54",5,OR)+'<ellipse cx="60" cy="43" rx="32" ry="12" fill="'+OR+'"/><ellipse cx="62" cy="50" rx="18" ry="4" fill="'+OB+'" stroke="none"/><path d="M50 33q3 4 1 7M60 32q3 4 1 7M70 33q3 4 1 7M80 35q3 3 1 6" stroke="'+OS+'" stroke-width="2" fill="none"/><g class="st">'+lb("M36 50L17 53",5,OR)+'<ellipse cx="15" cy="53" rx="5" ry="3" fill="'+OR+'"/></g><g transform="rotate(-18 24 36)">'+ch(24,36,11,"o","o")+co(24,46,"o")+'</g><g class="pat">'+lb("M50 30Q48 40 40 44",4)+'<ellipse cx="39" cy="45" rx="4.5" ry="3.5" fill="'+WH+'"/></g>');
+ART.pile=sv("0 0 90 60",'<text class="zz" x="62" y="10" font-size="11" fill="'+IK+'" stroke="none">z</text><text class="zz2" x="70" y="5" font-size="9" fill="'+IK+'" stroke="none">z</text><g class="br" style="transform-origin:45px 60px">'+fl(72,46,7,7,CR,6)+fl(46,50,30,10,CR,12)+'</g>'+dh(16,48,10,'<path d="M10 48q2 2 4 0M17 48q2 2 4 0" fill="none" stroke-width="1.8"/><ellipse cx="15.5" cy="52" rx="2" ry="1.5" fill="'+BR+'" stroke="none"/>')+lb("M68 40q10 0 10-10",4,OR)+'<path d="M26 42q0-18 22-18t22 18z" fill="'+OR+'"/><path d="M42 27q2 3 0 6M50 26q2 3 0 6M58 28q2 3 0 5" stroke="'+OS+'" stroke-width="2" fill="none"/>'+ch(68,34,9,"o","c")+lb("M58 22q8 2 6-8",3,WE)+'<path d="M32 26q0-14 14-14t14 14z" fill="'+WH+'"/>'+ch(32,19,8,"w","c"));
+ART.chase=sv("0 0 110 44",'<text x="100" y="8" font-size="12" fill="'+RD+'" stroke="none" font-weight="700">!</text>'+fl(10,22,6,6,CR,6)+'<ellipse cx="16" cy="40" rx="4" ry="3" fill="'+CR+'"/><ellipse cx="34" cy="40" rx="4" ry="3" fill="'+CR+'"/>'+fl(26,31,15,10,CR,9)+dh(42,23,9.5,dt(45,21,2)+'<ellipse cx="51" cy="25" rx="2" ry="1.5" fill="'+BR+'" stroke="none"/><path d="M47 29q2 5 4 0" fill="'+PK+'" stroke-width="1.5"/>')+lb("M70 30q-10-8-6-18",4,WE)+lb("M74 38L66 43",3)+lb("M90 38L98 43",3)+'<ellipse cx="82" cy="33" rx="15" ry="8" fill="'+WH+'"/>'+ch(98,24,9,"w","o")+co(98,33,"w"));
+var petT,petD,petO,WK=["lie","hang","peek","bat"],ORK=["sprawl","groom","push"],DOGK=["pup","spin","butt","tug"],DUO=["cuddle","pile","chase"],
+SC={cuddle:"wo",pile:"wod",chase:"wd"},SIDE={bat:"hit",tug:"tugd",push:"pushd"};
+/* 設定：存在 localStorage 的 petcfg；f=頻率 0 關掉／1 少／2 正常／3 很多，off=關掉的招式 */
+var CFG=(function(){try{return JSON.parse(store("petcfg"))||{}}catch(e){return {}}})();if(!CFG.off)CFG.off=[];if(CFG.f==null)CFG.f=2;
+var FQ=[[0,0,0,0],[.6,.25,.25,.1],[1,.5,.5,.25],[1,1,1,.5]];
+function saveCfg(){store("petcfg",JSON.stringify(CFG))}
+function en(a){return a.filter(function(k){return CFG.off.indexOf(k)<0})}
+var NM={lie:["趴卡片上睡","尾巴垂著甩，偶爾睜眼偷看"],hang:["吊在卡片底下","晃來晃去、後腳亂踢"],peek:["從卡片後面探頭","左右瞄，縮回去再冒出來"],bat:["拍按鈕","蓄力一掌拍下去"],
+sprawl:["側躺耍廢","甩尾巴、伸懶腰"],groom:["舔爪洗臉","瞇眼一點一點舔"],push:["把按鈕推下去","盯著你，慢慢推"],
+pup:["睡卡片上打呼","飄 z z，身體一起一伏"],spin:["追自己的尾巴","在卡片上轉來轉去"],butt:["頭鑽卡片後露屁股","尾巴猛搖"],tug:["咬按鈕拔河","用力往後扯"],
+cuddle:["白貓手搭橘貓","白貓的手拍拍橘貓，冒愛心"],pile:["三隻疊著睡","狗墊底、橘貓中間、白貓最上面"],chase:["狗追白貓","在卡片上跑來跑去"]};
+var GR=[["白貓",WK],["大橘貓",ORK],["博美狗",DOGK],["三隻一起",DUO]];
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function spots(){return [].slice.call(app.querySelectorAll(".card:not(.hero),.tl li,.todo label")).filter(function(c){return !c.querySelector(".pet")}).slice(0,8)}
-function btns(){return [].slice.call(app.querySelectorAll(".card .btn,.tl .btn")).filter(function(b){return !b.classList.contains("hit")&&!b.classList.contains("tugd")&&!b.classList.contains("pushd")}).slice(0,10)}
-function put(el,k){var p=document.createElement("span"),x=12+Math.random()*(k==="spin"?30:k==="sprawl"?48:58);p.className="pet "+k;p.setAttribute("aria-hidden","true");p.innerHTML=ART[k];
+function spots(){return [].slice.call(app.querySelectorAll(".card:not(.hero):not(#demo),.tl li,.todo:not(.opt) label")).filter(function(c){return !c.querySelector(".pet")}).slice(0,8)}
+function btns(){return [].slice.call(app.querySelectorAll(".card:not(#demo) .btn,.tl .btn")).filter(function(b){return !b.classList.contains("hit")&&!b.classList.contains("tugd")&&!b.classList.contains("pushd")}).slice(0,10)}
+function put(el,k){var p=document.createElement("span"),x=k==="chase"?2:12+Math.random()*(k==="spin"?30:k==="sprawl"||k==="cuddle"?42:58);p.className="pet "+k;p.setAttribute("aria-hidden","true");p.innerHTML=ART[k];
 if(SIDE[k]){el.parentNode.insertBefore(p,el.nextSibling);el.classList.add(SIDE[k])}
-else{p.style.left=x+"%";el.appendChild(p);el.classList.add("has-"+k);el.style.setProperty("--tilt",(x<35?-1:1)*(k==="hang"?.9:k==="sprawl"?.8:.5)+"deg")}
+else{p.style.left=x+"%";el.appendChild(p);el.classList.add("has-"+k);el.style.setProperty("--tilt",(x<35?-1:1)*(k==="hang"?.9:k==="sprawl"||k==="cuddle"?.8:.5)+"deg")}
 p.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();shoo(p,el,k)})}
 var SAY={pup:["汪！","汪汪～","嗚…被吵醒"],spin:["汪？","頭好暈～","抓到了！"],butt:["汪！","被發現了","找不到骨頭…"],tug:["嗚嗚嗚～","汪！不給！","咬住了！"],
-sprawl:["喵～","懶得動","摸肚子？"],groom:["舔舔…","不要吵","喵？"],push:["喵（推）","就是要推","掉下去了嗎？"]};
+sprawl:["喵～","懶得動","摸肚子？"],groom:["舔舔…","不要吵","喵？"],push:["喵（推）","就是要推","掉下去了嗎？"],
+cuddle:["呼嚕嚕～","好朋友","喵（拍拍）"],pile:["zzz…","被吵醒了","三隻一起睡"],chase:["汪汪汪！","喵——救命","追到了！"]};
 function shoo(p,el,k){if(p.classList.contains("flee"))return;var b=document.createElement("b");b.className="bub";b.textContent=pick(SAY[k]||["喵！","喵嗚～","哈！","咪？"]);p.appendChild(b);p.classList.add("flee");el.classList.add("bump");
 setTimeout(function(){p.remove();el.classList.remove("bump","hit","tugd","pushd","has-"+k);el.style.removeProperty("--tilt")},900);
-if(DOGK.indexOf(k)>=0){if(Math.random()<.5)petD=setTimeout(dog,9000)}else if(ORK.indexOf(k)>=0){if(Math.random()<.5)petO=setTimeout(ora,9000)}else petT=setTimeout(cat,7000)}
-function cat(){var c=spots(),b=btns(),k=pick(b.length?["lie","hang","peek","bat","bat"]:["lie","hang","peek"]);
-if(k==="bat")put(pick(b),k);else if(c.length)put(pick(c),k)}
-function ora(){var c=spots(),b=btns(),k=pick(b.length?ORK:ORK.slice(0,2));
-if(k==="push")put(pick(b),k);else if(c.length)put(pick(c),k)}
-function dog(){var c=spots(),b=btns(),k=pick(b.length?DOGK:DOGK.slice(0,3));
-if(k==="tug")put(pick(b),k);else if(c.length)put(pick(c),k)}
-function pets(){clearTimeout(petT);clearTimeout(petD);clearTimeout(petO);cat();if(Math.random()<.5)ora();if(Math.random()<.5)dog()}
+if(el.closest("#demo"))return;
+if(DOGK.indexOf(k)>=0){if(Math.random()<.5)petD=setTimeout(dog,9000)}else if(ORK.indexOf(k)>=0){if(Math.random()<.5)petO=setTimeout(ora,9000)}else if(WK.indexOf(k)>=0)petT=setTimeout(cat,7000)}
+function spawn(a){var b=btns(),ks=en(a).filter(function(k){return !SIDE[k]||b.length});if(!ks.length)return "";var k=pick(ks);if(SIDE[k]){put(pick(b),k);return k}var c=spots();if(!c.length)return "";put(pick(c),k);return k}
+function cat(){spawn(WK)}function ora(){spawn(ORK)}function dog(){spawn(DOGK)}
+function pets(){clearTimeout(petT);clearTimeout(petD);clearTimeout(petO);var q=FQ[CFG.f]||FQ[2],u="";
+if(Math.random()<q[3])u=SC[spawn(DUO)]||"";
+if(u.indexOf("w")<0&&Math.random()<q[0])cat();if(u.indexOf("o")<0&&Math.random()<q[1])ora();if(u.indexOf("d")<0&&Math.random()<q[2])dog()}
+function demo(k){var d=document.getElementById("demo"),b=d.querySelector(".btn");[].forEach.call(d.querySelectorAll(".pet"),function(p){p.remove()});d.className="card";d.style.removeProperty("--tilt");b.className="btn";put(SIDE[k]?b:d,k);d.scrollIntoView({block:"center",behavior:"smooth"})}
+app.addEventListener("click",function(e){var v=e.target.closest&&e.target.closest("[data-demo]");if(v){e.preventDefault();demo(v.getAttribute("data-demo"))}});
+app.addEventListener("change",function(e){var t=e.target,k=t.getAttribute("data-pk");
+if(k!==null){var i=CFG.off.indexOf(k);if(t.checked){if(i>=0)CFG.off.splice(i,1)}else if(i<0)CFG.off.push(k);saveCfg()}
+else if(t.name==="pf"){CFG.f=+t.value;saveCfg()}});
 app.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("#hcat,#hcat2,.dog");if(!s)return;var g0=s.ownerSVGElement,w=s.id==="hcat",o=s.id==="hcat2",x=w?70:o?96:178,y=w?96:o?138:98;
 if(w){s.classList.remove("wave");void s.getBoundingClientRect();s.classList.add("wave")}
 g0.insertAdjacentHTML("beforeend",'<g class="sb" stroke-width="2.5"><rect x="'+x+'" y="'+y+'" width="58" height="26" rx="13" fill="'+WH+'"/><text x="'+(x+29)+'" y="'+(y+18)+'" text-anchor="middle" font-size="14" fill="'+IK+'" stroke="none">'+pick(w?["喵～","喵！","咪？"]:o?["懶得動","喵～","呼嚕嚕"]:["汪！","汪汪！"])+'</text></g>');
@@ -392,7 +431,7 @@ var g=g0.lastElementChild;setTimeout(function(){g.remove()},1300)});
 function route(){var h=location.hash.slice(1)||"home",m=/^d([1-9])$/.exec(h),on=h;
 if(m){cur=+m[1]-1;h=BYDAY?"day":"plan";if(!BYDAY)on=h}
 if(!PG[h]||(h==="day"&&!m)||(BYDAY&&h==="plan"))h=on="home";
-app.innerHTML=PG[h]();app.style.animation="none";void app.offsetWidth;app.style.animation="";pets();
+app.innerHTML=PG[h]();app.style.animation="none";void app.offsetWidth;app.style.animation="";if(h!=="pets")pets();
 W.forEach(function(w){var a=document.getElementById("n-"+w[1]);if(w[1]===on){a.setAttribute("aria-current","page");a.scrollIntoView&&a.scrollIntoView({inline:"center",block:"nearest"})}else a.removeAttribute("aria-current")});
 window.scrollTo(0,0);prog()}
 function prog(){var p=document.getElementById("prog");if(p)p.textContent="已完成 "+app.querySelectorAll("input:checked").length+" / "+T.length}
