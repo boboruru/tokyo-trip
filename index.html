@@ -96,7 +96,21 @@ a.card{display:block;color:var(--ink);text-decoration:none}a.card b{display:bloc
 .pet .zz{animation:zz 3s linear infinite}.pet .zz2{animation:zz 3s linear -1.5s infinite}
 .pet .br{transform-origin:40px 40px;animation:breathe 2.8s ease-in-out infinite}
 .pet .bub{position:absolute;left:-20px;right:-20px;bottom:100%;margin:0 auto 4px;width:max-content;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:0 10px;font-size:15px;line-height:1.6;font-weight:400;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
-.pet.flee{animation:flee .9s ease-in forwards}
+.pet.tug{position:relative;display:inline-block;width:52px;vertical-align:bottom;margin:0 4px -6px -8px;transform-origin:80% 100%;animation:lean .45s ease-in-out infinite alternate}
+.btn.tugd{animation:tugd .45s ease-in-out infinite alternate}
+.pet.spin{top:-40px;width:50px;animation:roam 7s ease-in-out infinite alternate}
+.pet.spin svg{animation:chase .9s linear infinite}
+.pet.butt{bottom:calc(100% - 4px);width:46px;height:32px;overflow:hidden}
+.pet.butt svg{animation:dive 5s ease-in-out infinite}
+.pet .wg{animation:wagx .22s ease-in-out infinite alternate}
+.has-spin,.has-butt{margin-top:30px!important}
+@keyframes lean{to{transform:rotate(6deg) translateX(3px)}}
+@keyframes tugd{to{transform:translateX(4px) rotate(3deg)}}
+@keyframes roam{to{transform:translateX(70px)}}
+@keyframes chase{0%,100%{transform:none}25%{transform:translateY(-6px)}50%{transform:scaleX(-1)}75%{transform:translateY(-6px) scaleX(-1)}}
+@keyframes dive{0%,100%{transform:translateY(4px)}50%{transform:translateY(-2px)}}
+@keyframes wagx{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.pet.flee{animation:flee .9s ease-in forwards!important}
 .bump{animation:bump .4s}
 #hcat,.dog{cursor:pointer}
 .wave .arm{transform-origin:80px 160px;animation:wag .25s ease-in-out 4}
@@ -302,19 +316,27 @@ hang:sv("0 0 50 92",lb("M31 64q14 6 7 22",4)+'<ellipse class="k1" cx="19" cy="76
 bat:sv("0 0 50 50",lb("M44 46q10-4 4-18",4)+'<ellipse cx="33" cy="38" rx="13" ry="11" fill="'+WH+'"/><ellipse cx="40" cy="48" rx="5" ry="3" fill="'+WH+'"/><ellipse cx="29" cy="48" rx="5" ry="3" fill="'+WH+'"/><path d="M15 14l0-12 9 7zM33 14l1-12-9 7z" fill="'+PK+'"/><circle cx="24" cy="19" r="11" fill="'+WH+'"/>'+dt(18,19)+dt(26,19)+mo(22,24)+co(24,28)+'<g class="pw">'+lb("M26 33L13 42",4)+'<circle cx="11" cy="43" r="4.5" fill="'+WH+'"/></g>'),
 peek:sv("0 0 46 36",'<path d="M12 18l-1-13 10 7zM34 18l1-13-10 7z" fill="'+PK+'"/><circle cx="23" cy="24" r="12" fill="'+WH+'"/><g class="ey">'+dt(18,23)+dt(28,23)+'</g>'+mo(23,28)+'<ellipse cx="9" cy="33" rx="6" ry="4" fill="'+WH+'"/><ellipse cx="37" cy="33" rx="6" ry="4" fill="'+WH+'"/>'),
 pup:sv("0 0 70 40",'<text class="zz" x="22" y="8" font-size="11" fill="'+IK+'" stroke="none">z</text><text class="zz2" x="28" y="4" font-size="9" fill="'+IK+'" stroke="none">z</text><g class="br"><circle cx="61" cy="20" r="8" fill="'+DG+'"/><path d="M14 40q0-24 26-24t26 24z" fill="'+DG+'"/></g><path d="M7 21l0-11 8 6zM19 18l5-10 2 11z" fill="'+DG+'"/><circle cx="16" cy="28" r="11" fill="'+DG+'"/><path d="M10 28q2 2 4 0M17 28q2 2 4 0" fill="none" stroke-width="1.8"/><ellipse cx="15.5" cy="32" rx="2.2" ry="1.6" fill="'+IK+'" stroke="none"/><ellipse cx="10" cy="38" rx="6" ry="3" fill="'+DG+'"/>')};
-var petT;
+function dogS(face){return '<g class="wg" style="transform-origin:44px 26px"><circle cx="48" cy="20" r="7" fill="'+DG+'"/></g><ellipse cx="21" cy="40" rx="5" ry="3.5" fill="'+DG+'"/><ellipse cx="40" cy="40" rx="5" ry="3.5" fill="'+DG+'"/><ellipse cx="31" cy="29" rx="16" ry="11" fill="'+DG+'"/><path d="M8 16l-1-11 8 6zM18 13l4-9 2 11z" fill="'+DG+'"/><circle cx="14" cy="22" r="10.5" fill="'+DG+'"/><ellipse cx="5" cy="23" rx="2" ry="1.6" fill="'+IK+'" stroke="none"/>'+face}
+ART.spin=sv("0 0 58 46",dogS(dt(11,19)+'<path d="M8 28q2 6 5 0" fill="'+PK+'" stroke-width="2"/>'));
+ART.tug=sv("0 0 58 46",dogS('<path d="M9 16l3 2-3 2M16 16l-3 2 3 2" fill="none" stroke-width="1.8"/><path d="M0 27h10" stroke-width="3"/>'));
+ART.butt=sv("0 0 46 36",'<g class="wg" style="transform-origin:23px 20px"><circle cx="23" cy="8" r="7" fill="'+DG+'"/></g><ellipse class="k1" cx="12" cy="18" rx="5" ry="7" fill="'+DG+'"/><ellipse class="k2" cx="34" cy="18" rx="5" ry="7" fill="'+DG+'"/><circle cx="23" cy="30" r="13" fill="'+DG+'"/>');
+var petT,petD,DOGK=["pup","spin","butt","tug"],SIDE={bat:"hit",tug:"tugd"};
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function spots(){return [].slice.call(app.querySelectorAll(".card:not(.hero),.tl li,.todo label")).filter(function(c){return !c.querySelector(".pet")}).slice(0,8)}
-function put(el,k){var p=document.createElement("span"),x=12+Math.random()*58;p.className="pet "+k;p.setAttribute("aria-hidden","true");p.innerHTML=ART[k];
-if(k==="bat"){el.parentNode.insertBefore(p,el.nextSibling);el.classList.add("hit")}
+function btns(){return [].slice.call(app.querySelectorAll(".card .btn,.tl .btn")).filter(function(b){return !b.classList.contains("hit")&&!b.classList.contains("tugd")}).slice(0,10)}
+function put(el,k){var p=document.createElement("span"),x=12+Math.random()*(k==="spin"?30:58);p.className="pet "+k;p.setAttribute("aria-hidden","true");p.innerHTML=ART[k];
+if(SIDE[k]){el.parentNode.insertBefore(p,el.nextSibling);el.classList.add(SIDE[k])}
 else{p.style.left=x+"%";el.appendChild(p);el.classList.add("has-"+k);el.style.setProperty("--tilt",(x<35?-1:1)*(k==="hang"?.9:.5)+"deg")}
 p.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();shoo(p,el,k)})}
-function shoo(p,el,k){if(p.classList.contains("flee"))return;var b=document.createElement("b");b.className="bub";b.textContent=pick(k==="pup"?["汪！","汪汪～","嗚…被吵醒"]:["喵！","喵嗚～","哈！","咪？"]);p.appendChild(b);p.classList.add("flee");el.classList.add("bump");
-setTimeout(function(){p.remove();el.classList.remove("bump","hit","has-"+k);el.style.removeProperty("--tilt")},900);
-if(k!=="pup")petT=setTimeout(cat,7000)}
-function cat(){var c=spots(),b=[].slice.call(app.querySelectorAll(".card .btn,.tl .btn")).slice(0,10),k=pick(b.length?["lie","hang","peek","bat","bat"]:["lie","hang","peek"]);
+var SAY={pup:["汪！","汪汪～","嗚…被吵醒"],spin:["汪？","頭好暈～","抓到了！"],butt:["汪！","被發現了","找不到骨頭…"],tug:["嗚嗚嗚～","汪！不給！","咬住了！"]};
+function shoo(p,el,k){if(p.classList.contains("flee"))return;var b=document.createElement("b"),d=DOGK.indexOf(k)>=0;b.className="bub";b.textContent=pick(SAY[k]||["喵！","喵嗚～","哈！","咪？"]);p.appendChild(b);p.classList.add("flee");el.classList.add("bump");
+setTimeout(function(){p.remove();el.classList.remove("bump","hit","tugd","has-"+k);el.style.removeProperty("--tilt")},900);
+if(!d)petT=setTimeout(cat,7000);else if(Math.random()<.5)petD=setTimeout(dog,9000)}
+function cat(){var c=spots(),b=btns(),k=pick(b.length?["lie","hang","peek","bat","bat"]:["lie","hang","peek"]);
 if(k==="bat")put(pick(b),k);else if(c.length)put(pick(c),k)}
-function pets(){clearTimeout(petT);cat();if(Math.random()<.4){var c=spots();if(c.length)put(pick(c),"pup")}}
+function dog(){var c=spots(),b=btns(),k=pick(b.length?DOGK:DOGK.slice(0,3));
+if(k==="tug")put(pick(b),k);else if(c.length)put(pick(c),k)}
+function pets(){clearTimeout(petT);clearTimeout(petD);cat();if(Math.random()<.5)dog()}
 app.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("#hcat,.dog");if(!s)return;var g0=s.ownerSVGElement,c=s.id==="hcat";
 if(c){s.classList.remove("wave");void s.getBoundingClientRect();s.classList.add("wave")}
 g0.insertAdjacentHTML("beforeend",'<g class="sb" stroke-width="2.5"><rect x="'+(c?70:178)+'" y="'+(c?96:98)+'" width="52" height="26" rx="13" fill="'+WH+'"/><text x="'+(c?96:204)+'" y="'+(c?114:116)+'" text-anchor="middle" font-size="14" fill="'+IK+'" stroke="none">'+pick(c?["喵～","喵！","咪？"]:["汪！","汪汪！"])+'</text></g>');
